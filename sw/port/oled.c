@@ -26,8 +26,11 @@ static void send(uint32_t v)
 #ifndef QEMU_TEST
     while (PL_OLED & 1) ;
     PL_OLED = v;
+#else
+    extern void ssd1306_model(uint32_t v); ssd1306_model(v);
 #endif
 }
+static void flush(int flip);
 void oled_init(void)
 {
     static const uint8_t a[] = { 0x8D,0x14, 0xD9,0xF1 };
@@ -45,6 +48,8 @@ void oled_init(void)
     PL_OLEDPW = 7; delay_us(100000);        /* VBAT acik */
     for (unsigned i = 0; i < sizeof b; i++) send(b[i]);
     memset(px, 0, sizeof px);
+    flush(0);                               /* acilistaki rastgele icerigi sil */
+    send(0xAF);                               /* ekrani yak */
 }
 static void flush(int flip)
 {
@@ -58,9 +63,6 @@ static void flush(int flip)
                 v |= (flip ? px[H - 1 - y][W - 1 - x] : px[y][x]) << k;
             }
             send(0x100 | v);
-#ifdef QEMU_TEST
-            ((volatile uint8_t *)(PL_BASE + 0x21800))[p * W + x] = v;
-#endif
         }
 }
 

@@ -18,3 +18,16 @@ static const struct { uint32_t ms, m; } s[] = {
 uint32_t test_inputs(void)
 { static uint64_t t0; if(!t0) t0=timer_us(); uint32_t t=(timer_us()-t0)/1000,m=0;
   for(unsigned i=0;i<sizeof s/sizeof*s;i++) if(t>=s[i].ms) m=s[i].m; return m; }
+
+/* SSD1306 modeli: goruntuyu yalniz "display on" (0xAF) geldiyse gosterir */
+void ssd1306_model(uint32_t v)
+{ static uint8_t ram[4][128], cmd, arg[2]; static int need, got, on, mode = 2, c, p, c0, c1 = 127, p0, p1 = 7;
+  volatile uint8_t *o = (volatile uint8_t *)(PL_BASE + 0x21800);
+  if (v & 0x100) { if (p < 4) { ram[p][c] = v; o[p*128+c] = on ? v : 0; }
+    if (c++ == c1) { c = c0; if (mode == 0 && p++ == p1) p = p0; } return; }
+  v &= 255;
+  if (!need) { cmd = v; got = 0;
+    need = v==0x21||v==0x22 ? 2 : v==0x20||v==0x81||v==0x8D||v==0xD9||v==0xDA||v==0xA8||v==0xD3||v==0xD5||v==0xDB;
+    if (v==0xAF||v==0xAE) { on = v & 1; for (int i=0;i<512;i++) o[i] = on ? ram[i/128][i%128] : 0; } return; }
+  arg[got++] = v; if (--need) return;
+  if (cmd==0x20) mode = arg[0]; if (cmd==0x21) { c = c0 = arg[0]; c1 = arg[1]; } if (cmd==0x22) { p = p0 = arg[0]; p1 = arg[1]; } }

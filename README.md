@@ -1,6 +1,6 @@
 # ZedBoard OLED Doom
 
-> **Durum:** Oyun emülatörde (QEMU), FPGA devresi simülasyonda test edildi. **Gerçek kartta henüz test edilmedi.**
+> **Durum:** Oyun emülatörde (QEMU), FPGA devresi simülasyonda test edildi. Gerçek kartta derlendi ve yüklendi; OLED ve tuşlar henüz doğrulanmadı.
 
 Doom, ZedBoard'un üstündeki 128x32 OLED ekranda, kart üstündeki tuşlarla. Aynı anda VGA ve HDMI'dan renkli görüntü de çıkar (640x480).
 
