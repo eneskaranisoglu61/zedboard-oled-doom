@@ -4,7 +4,7 @@
 
 ## Gerçek kartta
 
-![ZedBoard'un OLED ekranında Doom oynanırken](docs/kart-oyun.jpg)
+![ZedBoard'un OLED ekranında Doom oynanırken](docs/zedboard-doom-oyun.jpg)
 
 | Açılış | Menü |
 |---|---|
