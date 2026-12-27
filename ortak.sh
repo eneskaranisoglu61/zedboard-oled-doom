@@ -26,7 +26,7 @@ uyum() {
 arac_bul() {
     local a="$1" k
     if command -v "$a" >/dev/null; then command -v "$a"; return; fi
-    for k in ${XILINX_KOK:-} /tools/Xilinx /opt/Xilinx "$HOME/Xilinx" "$HOME/tools/Xilinx" /opt/xilinx /tools/xilinx; do
+    for k in ${XILINX_KOK:-} "$HOME/vivadoo" /tools/Xilinx /opt/Xilinx "$HOME/Xilinx" "$HOME/tools/Xilinx" /opt/xilinx /tools/xilinx; do
         if [[ -d "$k" ]]; then find -L "$k" -maxdepth 4 -path "*/bin/$a" -type f 2>/dev/null || true; fi
     done | sort -V | tail -1
 }

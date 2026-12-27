@@ -7,7 +7,7 @@ Doom, ZedBoard'un üstündeki 128x32 OLED ekranda, kart üstündeki tuşlarla. A
 ![Solda Doom'un kendi görüntüsü, sağda OLED'de görünecek hali](docs/oled-onizleme.png)
 
 ## Gerekenler (Ubuntu 26.04)
-- **Vivado + Vitis 2025.2** önerilir. AMD, Ubuntu 26.04'ü resmen desteklemiyor; 2025.2'nin aşağıdaki kütüphane köprüsüyle çalıştığını bildiren kullanıcılar var. `xsdb` için kurulumda Vitis'i de seç.
+- **Vivado 2019.2 ve sonrası**, Zynq-7000 desteğiyle. `xsdb` gerekir: Vivado 2024.1'in içinde var, başka sürümlerde Vitis'i de kurmak gerekebilir. AMD, Ubuntu 26.04'ü resmen desteklemiyor; scriptler eksik eski kütüphaneler için köprü kurar.
 - ZedBoard, 12 V adaptör, veri taşıyan mikro USB kablo
 
 Vivado kurulumu takılırsa neden büyük ihtimalle eksik `libtinfo.so.5` / `libncurses.so.5`. Kurulumu proje köprüsüyle başlat:
@@ -28,7 +28,7 @@ cd ~/zedboard-oled-doom
 ./2_oyna.sh     # kartı her açtığında
 ```
 
-Vivado `/tools/Xilinx`, `/opt/Xilinx` ve `~/Xilinx` altında aranır. Başka yerdeyse: `XILINX_KOK=/yol ./1_derle.sh`.
+Vivado `/tools/Xilinx`, `/opt/Xilinx`, `~/Xilinx` ve `~/vivadoo` altında aranır. Başka yerdeyse: `XILINX_KOK=/yol ./1_derle.sh`.
 "İzin yok" derse: `chmod +x *.sh`.
 
 ## Tuşlar
