@@ -1,0 +1,10 @@
+.uyum/
+derleme.log
+hw/vivado_proj/
+.Xil/
+*.jou
+*.log
+sw/build/
+sw/build-qemu/
+prebuilt/zed_doom.bit
+prebuilt/ps7_init.tcl
