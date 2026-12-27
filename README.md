@@ -1,8 +1,18 @@
 # ZedBoard OLED Doom
 
-> **Durum:** Oyun emülatörde (QEMU), FPGA devresi simülasyonda test edildi. Gerçek kartta derlendi ve yüklendi; OLED ve tuşlar henüz doğrulanmadı.
+> **Durum:** Gerçek ZedBoard'da (Rev F) çalışıyor: OLED, menü ve oyun görüldü. VGA ve HDMI çıkışı kartta henüz denenmedi.
+
+## Gerçek kartta
+
+![ZedBoard'un OLED ekranında Doom oynanırken](docs/kart-oyun.jpg)
+
+| Açılış | Menü |
+|---|---|
+| ![OLED'de DOOM / ZEDBOARD, PRESS C yazısı](docs/kart-acilis.jpg) | ![OLED'de New Game menüsü](docs/kart-menu.jpg) |
 
 Doom, ZedBoard'un üstündeki 128x32 OLED ekranda, kart üstündeki tuşlarla. Aynı anda VGA ve HDMI'dan renkli görüntü de çıkar (640x480).
+
+## Emülatör karşılaştırması
 
 ![Solda Doom'un kendi görüntüsü, sağda OLED'de görünecek hali](docs/oled-onizleme.png)
 
@@ -17,7 +27,7 @@ cd ~/zedboard-oled-doom && source ortak.sh && uyum && /indirdiğin/yer/xsetup
 ```
 
 ## Çalıştırma
-1. Beş mavi boot jumper'ının (MIO2-MIO6) hepsini **GND** tarafına al: JTAG kipi.
+1. Beş mavi boot jumper'ının (MIO2-MIO6) hepsini **GND** tarafına al: JTAG kipi. SD kart ayarındayken SD kartı çıkarmak da yetti.
 2. Mikro USB'yi **PROG** portuna tak, kartı aç.
 3. Terminalde:
 
