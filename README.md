@@ -2,6 +2,10 @@
 
 > **Durum:** Gerçek ZedBoard'da (Rev F) çalışıyor: OLED, menü ve oyun görüldü. VGA ve HDMI çıkışı kartta henüz denenmedi.
 
+![Doom'un tanıtım oynanışı: solda renkli görüntü, sağda aynı anın OLED hali](docs/oyun.gif)
+
+Solda VGA/HDMI görüntüsü, sağda aynı anın 128x32 OLED hali. Emülatörden alındı; oynayan Doom'un kendi tanıtım kaydı.
+
 ## Gerçek kartta
 
 ![ZedBoard'un OLED ekranında Doom oynanırken](docs/zedboard-doom-oyun.jpg)
